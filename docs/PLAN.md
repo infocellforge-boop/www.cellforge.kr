@@ -71,7 +71,14 @@
 - **연출**:
   - 스크롤 진행에 따라 5개의 디테일 컷 카드가 순차적으로 등장(`scrub` 스태거 패럴랙스 + 이미지 내부 미세 스케일링)
 
-### Stage 5. 푸터 (`Contact & Corporate Info`)
+### Stage 5. 스킨부스터 라인업 (`ADERIN` · `ADERHA`)
+- **사용 에셋**:
+  - `aderin.webp` / `aderin.jpg` (`1122 × 1402`, `4:5`): **`ADERIN`** (`PN-BASED SKIN BOOSTER`, 라벤더 바이올렛 테마)
+  - `aderha.webp` / `aderha.jpg` (`1122 × 1402`, `4:5`): **`ADERHA`** (`HA-BASED SKIN BOOSTER`, 아쿠아 시안 테마)
+- **연출**:
+  - `4:5` 세로형 스튜디오 화보를 다크 글래스 베젤 카드 2열 그리드로 배치하고, 스크롤 진입에 맞춰 순차 리빌(`prefers-reduced-motion` 환경에서는 즉시 정적 노출)
+
+### Stage 6. 푸터 (`Contact & Corporate Info`)
 - **법인명**: 주식회사 셀포지 (`CELLFORGE Inc.`)
 - **대표자**: 이창섭(공동대표), 강가운(공동대표)
 - **사업자등록번호**: `544-81-04072`
@@ -97,7 +104,11 @@
 │       ├── ci.png                 # Cellforge CI 원본
 │       ├── icon-c.png             # C 심볼 투명 아이콘
 │       ├── favicon.ico            # 파비콘 사본
-│       └── products/              # 분해 및 고화질 보정된 ADERIS 9개 이미지 컷
+│       └── products/              # 분해 및 고화질 보정된 ADERIS 9컷 및 스킨부스터 2종(webp/jpg)
+│           ├── aderha.jpg
+│           ├── aderha.webp
+│           ├── aderin.jpg
+│           ├── aderin.webp
 │           ├── aderis-main.jpg
 │           ├── aderis-ha.jpg
 │           ├── aderis-pn.jpg
