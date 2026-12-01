@@ -1,3 +1,5 @@
 # 민감한 계정 및 사업자 문서 제외
 ACCOUNTS.md
 docs/*.pdf
+docs/raw-assets/
+.agents/

@@ -379,4 +379,33 @@
       }
     );
   });
+
+  /* ========================================================================
+     STAGE 5: Skin Booster Lineup (ADERIN & ADERHA) Reveal
+     ======================================================================== */
+  const prefersReducedMotion =
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (!prefersReducedMotion) {
+    const boosterCards = gsap.utils.toArray("[data-booster-card]");
+    boosterCards.forEach((card) => {
+      gsap.fromTo(
+        card,
+        { opacity: 0, y: 52, scale: 0.96 },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: card,
+            start: "top 88%",
+            end: "top 56%",
+            scrub: 0.5,
+          },
+        }
+      );
+    });
+  }
 })();

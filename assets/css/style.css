@@ -16,6 +16,8 @@
   --blue-accent: #7aa2c4;
   --green-accent: #85a392;
   --purple-accent: #a695c7;
+  --booster-pn-accent: #b8a4e3;
+  --booster-ha-accent: #7fd0de;
 
   /* Layout & Container Constraints */
   --container-max-width: 1280px;
@@ -873,7 +875,114 @@ img {
 }
 
 /* ==========================================================================
-   STAGE 5: Minimal Corporate Footer
+   STAGE 5: Skin Booster Lineup (ADERIN & ADERHA)
+   ========================================================================== */
+.booster-section {
+  position: relative;
+  padding-block: 7rem 8rem;
+  scroll-margin-top: var(--header-height);
+  background-color: #08080b;
+  background-image:
+    radial-gradient(circle at 22% 35%, rgba(184, 164, 227, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 78% 65%, rgba(127, 208, 222, 0.13) 0%, transparent 45%);
+}
+
+.booster-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem;
+  align-items: stretch;
+}
+
+.booster-card {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.025) 100%
+  );
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 20px 48px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.26);
+  border-radius: 28px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  will-change: transform, opacity;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.booster-card[data-theme="pn"]:hover,
+.booster-card[data-theme="pn"]:focus-within {
+  border-color: rgba(184, 164, 227, 0.45);
+  box-shadow:
+    0 24px 56px rgba(0, 0, 0, 0.6),
+    0 0 36px rgba(184, 164, 227, 0.14),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.32);
+}
+
+.booster-card[data-theme="ha"]:hover,
+.booster-card[data-theme="ha"]:focus-within {
+  border-color: rgba(127, 208, 222, 0.45);
+  box-shadow:
+    0 24px 56px rgba(0, 0, 0, 0.6),
+    0 0 36px rgba(127, 208, 222, 0.14),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.32);
+}
+
+.booster-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background-color: #141418;
+}
+
+.booster-media picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.booster-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.booster-card:hover .booster-img {
+  transform: scale(1.035);
+}
+
+.booster-body {
+  padding: 1.75rem 0.5rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.booster-meta {
+  margin-top: auto;
+}
+
+.tag-booster-pn {
+  color: var(--booster-pn-accent);
+  background: rgba(184, 164, 227, 0.14);
+}
+
+.tag-booster-ha {
+  color: var(--booster-ha-accent);
+  background: rgba(127, 208, 222, 0.14);
+}
+
+/* ==========================================================================
+   STAGE 6: Minimal Corporate Footer
    ========================================================================== */
 .site-footer {
   background-color: var(--bg-elevated);
@@ -983,6 +1092,14 @@ img {
   .craft-card-wide {
     grid-column: span 3;
   }
+
+  .booster-grid {
+    gap: 1.5rem;
+  }
+
+  .booster-card {
+    padding: 1.25rem;
+  }
 }
 
 /* Mobile (<= 768px) */
@@ -992,11 +1109,16 @@ img {
   }
 
   .header-nav {
-    gap: 1rem;
+    gap: 0.875rem;
   }
 
   .header-nav a {
     font-size: 0.75rem;
+    white-space: nowrap;
+  }
+
+  .header-nav a[href="#craftsmanship"] {
+    display: none;
   }
 
   .portal-slogan {
@@ -1005,7 +1127,8 @@ img {
 
   .flagship-section,
   .lineup-section,
-  .craft-section {
+  .craft-section,
+  .booster-section {
     padding-block: 4.5rem;
   }
 
@@ -1045,6 +1168,18 @@ img {
     grid-column: span 1;
   }
 
+  .booster-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .booster-card {
+    max-width: 520px;
+    width: 100%;
+    margin-inline: auto;
+    padding: 1.25rem;
+  }
+
   .site-footer {
     padding-block: 2rem;
   }
@@ -1066,7 +1201,44 @@ img {
     --container-pad-x: 1.25rem;
   }
 
-  .header-nav a:nth-child(3) {
+  .header-brand {
+    gap: 0.375rem;
+    font-size: 0.8125rem;
+    letter-spacing: 0.06em;
+  }
+
+  .header-nav {
+    gap: 0.625rem;
+  }
+
+  .header-nav a {
+    font-size: 0.6875rem;
+  }
+
+  .header-nav a[href="#lineup"],
+  .header-nav a[href="#craftsmanship"] {
     display: none;
+  }
+
+  .booster-card {
+    padding: 1rem;
+    border-radius: 24px;
+  }
+
+  .booster-media {
+    border-radius: 16px;
+  }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .booster-card,
+  .booster-img {
+    transition: none;
+    transform: none !important;
+  }
+
+  .booster-card:hover .booster-img {
+    transform: none !important;
   }
 }
